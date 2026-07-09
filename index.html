@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Youvannroth Yoeun | IT Support · Networking · Development</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Times New Roman', Times, serif;
+      background-color: #F8F5F2;
+      color: #2c3e2f;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    :root {
+      --primary: #385144;
+      --primary-dark: #2c3e36;
+      --primary-light: #eaf4e6;
+      --border-light: #e2e0db;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* Navigation */
+    .navbar {
+      background: #F8F5F2;
+      border-bottom: 2px solid var(--primary);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(248, 245, 242, 0.96);
+      backdrop-filter: blur(2px);
+    }
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 1.5rem;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .logo {
+      font-weight: 800;
+      font-size: 1.6rem;
+      color: var(--primary);
+      font-family: 'Times New Roman', Times, serif;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #2c3e2f;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+    .mobile-menu-btn {
+      display: none;
+      font-size: 1.6rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--primary);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      padding: 0.6rem 1.4rem;
+      border-radius: 40px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: all 0.2s;
+      border: none;
+    }
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+    .contact-btn {
+      background: var(--primary);
+      color: white;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .hero {
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      background: #F8F5F2;
+      padding: 4rem 0;
+    }
+    .hero-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 3rem;
+    }
+    .hero-left {
+      flex: 1.2;
+    }
+    .hero-left h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      color: #2c3e2f;
+    }
+    .typewriter {
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+    .tagline {
+      font-size: 1.2rem;
+      font-style: italic;
+      margin: 1rem 0 1.5rem;
+      color: #4a5e4e;
+    }
+    .hero-right {
+      flex: 0.9;
+      text-align: center;
+    }
+    .hero-img {
+      width: 280px;
+      border-radius: 1rem;
+      box-shadow: 15px 15px 0 var(--primary);
+      object-fit: cover;
+    }
+
+    section {
+      padding: 5rem 0;
+    }
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+      border-left: 5px solid var(--primary);
+      padding-left: 1rem;
+      color: #2c3e2f;
+    }
+
+    .about-card {
+      background: white;
+      border-radius: 28px;
+      padding: 2rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    }
+    .about-flex-centered {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 2rem;
+    }
+    .about-img-centered {
+      width: 200px;
+      border-radius: 50%;
+      border: 4px solid var(--primary);
+      object-fit: cover;
+      margin: 0 auto;
+    }
+    .about-text-centered {
+      max-width: 800px;
+    }
+    .tech-badge-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.8rem;
+      margin-top: 1.5rem;
+    }
+    .tech-badge {
+      background: #eef2ea;
+      padding: 0.4rem 1rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--primary);
+    }
+    .skills-marquee {
+      background: var(--primary-light);
+      padding: 1.8rem;
+      border-radius: 24px;
+      margin: 1.5rem 0;
+    }
+    .marquee-text {
+      overflow: hidden;
+      white-space: nowrap;
+      width: 100%;
+    }
+    .marquee-content {
+      display: inline-block;
+      animation: scrollLeft 25s linear infinite;
+      font-size: 1.1rem;
+      font-weight: 500;
+    }
+    .marquee-content span {
+      margin: 0 1.2rem;
+      display: inline-block;
+    }
+    @keyframes scrollLeft {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.8rem;
+      margin-top: 2rem;
+    }
+    .service-card {
+      background: white;
+      border-radius: 1.5rem;
+      padding: 1.8rem;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+      border: 1px solid var(--border-light);
+      transition: transform 0.2s;
+    }
+    .service-card:hover {
+      transform: translateY(-4px);
+    }
+    .service-card i {
+      color: var(--primary);
+    }
+
+    /* Certifications Grid */
+    .certs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.8rem;
+      margin-top: 1rem;
+    }
+    .cert-card {
+      background: white;
+      border-radius: 1.2rem;
+      padding: 1rem;
+      border-left: 4px solid var(--primary);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      transition: transform 0.2s;
+      text-align: center;
+    }
+    .cert-card:hover {
+      transform: translateY(-4px);
+    }
+    .cert-card h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0.5rem 0;
+    }
+    .cert-card p {
+      font-size: 0.75rem;
+      color: #4a5e4e;
+    }
+    .cert-thumb {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 10px;
+      cursor: pointer;
+      border: 1px solid #e2e0db;
+      transition: transform 0.2s;
+      background: #eef2ea;
+    }
+    .cert-thumb:hover {
+      transform: scale(1.02);
+    }
+    .cert-badge {
+      display: inline-block;
+      background: var(--primary-light);
+      padding: 0.2rem 0.6rem;
+      border-radius: 30px;
+      font-size: 0.65rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-top: 0.5rem;
+      margin-right: 0.3rem;
+    }
+    .cert-links {
+      margin-top: 0.8rem;
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+    }
+    .cert-link {
+      font-size: 0.7rem;
+      background: #eef2ea;
+      padding: 0.2rem 0.7rem;
+      border-radius: 20px;
+      text-decoration: none;
+      color: var(--primary-dark);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .cert-link:hover {
+      background: var(--primary-light);
+    }
+
+    .modal-cert {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.85);
+      z-index: 2000;
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-cert-content {
+      max-width: 90%;
+      max-height: 90%;
+    }
+    .modal-cert-content img {
+      max-width: 100%;
+      max-height: 90vh;
+      border-radius: 8px;
+    }
+    .close-cert-modal {
+      position: absolute;
+      top: 20px;
+      right: 40px;
+      color: white;
+      font-size: 2rem;
+      cursor: pointer;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+    .project-card {
+      background: white;
+      border-radius: 1.5rem;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+      transition: transform 0.2s;
+    }
+    .project-card:hover {
+      transform: translateY(-6px);
+    }
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      background: #1a1a1a;
+    }
+    .video-wrapper iframe {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      border: none;
+    }
+    .project-info {
+      padding: 1.5rem;
+    }
+    .project-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0.8rem 0;
+    }
+    .project-tech span {
+      background: #eef2ea;
+      padding: 0.2rem 0.8rem;
+      border-radius: 30px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .valentine-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1rem;
+    }
+    .valentine-links a {
+      background: var(--primary-light);
+      padding: 0.3rem 0.9rem;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      text-decoration: none;
+      color: var(--primary-dark);
+      font-weight: 500;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      z-index: 1000;
+      justify-content: flex-end;
+    }
+    .modal-content {
+      background: #F8F5F2;
+      width: 350px;
+      height: 100%;
+      padding: 2rem;
+      box-shadow: -5px 0 20px rgba(0,0,0,0.1);
+      position: relative;
+      border-left: 4px solid var(--primary);
+      overflow-y: auto;
+    }
+    .close-modal {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--primary);
+    }
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin: 1.5rem 0;
+    }
+    footer {
+      background: #2c3e2f;
+      color: white;
+      padding: 2rem;
+      text-align: center;
+    }
+    footer a {
+      color: #e0e7db;
+      margin: 0 0.5rem;
+    }
+    .cv-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--primary);
+      color: white;
+      padding: 0.6rem 1.2rem;
+      border-radius: 40px;
+      text-decoration: none;
+      margin-top: 1rem;
+      font-weight: 500;
+    }
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        background: #F8F5F2;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        padding: 1.5rem;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+      }
+      .nav-links.show {
+        display: flex;
+      }
+      .mobile-menu-btn {
+        display: block;
+      }
+      .hero-left h1 {
+        font-size: 2rem;
+      }
+      .typewriter {
+        font-size: 1.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="logo">Youvannroth<span style="color:#2c6b3f;">.portfolio</span></div>
+      <button class="mobile-menu-btn" id="menuToggle"><i class="fas fa-bars"></i></button>
+      <div class="nav-links" id="navLinks">
+        <a href="#about-dev">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#certifications">Certificates</a>
+        <a href="#projects">Projects</a>
+        <button class="contact-btn" id="openContactBtn">Contact Me</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-left">
+        <h1>Hi, I'm Youvannroth</h1>
+        <div class="typewriter" id="typewriter"></div>
+        <p class="tagline">IT Support · Networking · Full-Stack Development</p>
+        <a href="#projects" class="btn-primary">View my work →</a>
+        <a href="CV.pdf" download class="cv-download" style="margin-left: 1rem;"><i class="fas fa-download"></i> Download CV (PDF)</a>
+      </div>
+      <div class="hero-right">
+        <img src="pic2.png" alt="Youvannroth Yoeun" class="hero-img" id="profileImg" onerror="this.src='https://ui-avatars.com/api/?background=385144&color=fff&name=Youvannroth+Yoeun&size=280&fontsize=0.33'">
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about-dev" style="background: #ffffff;">
+    <div class="container">
+      <h2 class="section-title">About Me (Developer & IT Support)</h2>
+      <div class="about-card" style="text-align: center;">
+        <div class="about-flex-centered">
+          <img src="pic1.png" alt="developer" class="about-img-centered" onerror="this.src='https://ui-avatars.com/api/?background=385144&color=fff&name=Youvannroth&size=200'">
+          <div class="about-text-centered">
+            <p style="margin-bottom: 1rem;"><strong>Computer Science student @ Royal University of Phnom Penh (2023–2026)</strong><br>I specialize in building cross-platform mobile apps with Flutter and full-stack web apps using Laravel + React. I also have knowledge in IT Support, Networking (CCNA), and Cybersecurity fundamentals.</p>
+            <p>Throughout my studies, I've earned multiple certifications: CCNA, AWS Cloud Architecting, Fortinet Cybersecurity, and Huawei HCIA. I'm passionate about bridging development with infrastructure from help desk to network automation.</p>
+          </div>
+          <div style="margin-top: 1.5rem; width: 100%;">
+            <h4 style="color: var(--primary);">Core Competencies:</h4>
+            <div class="tech-badge-list">
+              <span class="tech-badge">Flutter & Dart</span>
+              <span class="tech-badge">Laravel / PHP</span>
+              <span class="tech-badge">React JS</span>
+              <span class="tech-badge">MySQL / REST API</span>
+              <span class="tech-badge">IT Support & Help Desk</span>
+              <span class="tech-badge">CCNA / Networking</span>
+              <span class="tech-badge">AWS Cloud</span>
+              <span class="tech-badge">Fortinet Security</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-card" style="background: #F8F5F2; margin-top: 2rem;">
+        <h3>Personal Side</h3>
+        <p>I'm a curious and self-driven learner based in Phnom Penh, Cambodia. Besides coding, I enjoy reading tech articles, and exploring UI/UX design trends. I speak Khmer (native) and English (advanced). I believe that great software comes from attention to detail. That's what drives me every day.</p>
+        <p style="margin-top: 0.8rem;">Outside the screen, I like photography and spending time with friends. I'm also into open-source and love collaborating on creative side projects.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" style="background: #F8F5F2;">
+    <div class="container">
+      <h2 class="section-title">My Tech Stack & IT Skills</h2>
+      <p style="margin-bottom: 1.8rem; font-size: 1rem; color: #4a5e4e; max-width: 950px;">I know a versatile set of languages, tools, and IT frameworks: Flutter/Laravel for full-stack development, plus networking (CCNA), cloud (AWS), and security (Fortinet). I'm experienced in help desk support, and network troubleshooting.</p>
+      
+      <div class="skills-marquee">
+        <div class="marquee-text">
+          <div class="marquee-content" id="marqueeContent"></div>
+          <div class="marquee-content" id="marqueeClone"></div>
+        </div>
+      </div>
+      
+      <h2 class="section-title" style="margin-top: 2rem;">What I Can Do</h2>
+      <div class="services-grid">
+        <div class="service-card"><i class="fas fa-globe" style="font-size: 2rem;"></i><h3>Web Applications</h3><p>Full-stack Laravel + React dashboards, management systems, REST APIs.</p></div>
+        <div class="service-card"><i class="fas fa-rocket" style="font-size: 2rem;"></i><h3>Mobile Apps</h3><p>Cross-platform Flutter apps with Laravel backend integration.</p></div>
+        <div class="service-card"><i class="fas fa-project-diagram" style="font-size: 2rem;"></i><h3>System Design</h3><p>ERD, DFD, UML flow charts, database modeling & architecture.</p></div><br>
+        <div class="service-card"><i class="fas fa-headset" style="font-size: 2rem;"></i><h3>IT Support & Help Desk</h3><p>Hardware/software troubleshooting, user support.</p></div>
+        <div class="service-card"><i class="fas fa-network-wired" style="font-size: 2rem;"></i><h3>Networking (CCNA)</h3><p>Routing, switching, VLANs, ACLs, NAT, OSPF, network monitoring, and security.</p></div>
+        <div class="service-card"><i class="fas fa-cloud" style="font-size: 2rem;"></i><h3>Cloud & Security</h3><p>AWS (EC2, S3, VPC), Fortinet firewall policies, IAM, and cybersecurity basics.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS SECTION with images + PDF download -->
+  <section id="certifications" style="background: #ffffff;">
+    <div class="container">
+      <h2 class="section-title">Certificates & Credentials</h2>
+      <p style="margin-bottom: 1.8rem; font-size: 0.95rem; color: #4a5e4e;">Click on any certificate image to view full size. Use the "PDF" button to download the original PDF file.</p>
+      
+      <div class="certs-grid" id="certsGrid"></div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" style="background: #F8F5F2;">
+    <div class="container">
+      <h2 class="section-title">My Projects</h2>
+      <p style="margin-bottom: 2rem; font-size: 1rem; color: #4a5e4e; max-width: 720px;">Here are some highlights of my work from mobile apps to interactive web experiences. Each project reflects my passion for building functional, user-friendly solutions.</p>
+      <div class="projects-grid" id="projectsGrid"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p> 2026 Youvannroth Yoeun — IT Support | Networking | Full-Stack Development</p>
+    <div style="margin-top: 1rem;">
+      <a href="https://github.com/Youvannroth" target="_blank"><i class="fab fa-github fa-lg"></i></a>
+      <a href="https://www.linkedin.com/in/yoeyun-yoivannroth-563135402/" target="_blank"><i class="fab fa-linkedin fa-lg"></i></a>
+      <a href="mailto:yoeunyouvannroth@gmail.com"><i class="fas fa-envelope fa-lg"></i></a>
+      <a href="https://t.me/YoeunYouvannroth" target="_blank"><i class="fab fa-telegram fa-lg"></i></a>
+    </div>
+  </footer>
+
+  <!-- Contact Modal -->
+  <div id="contactModal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal" id="closeModal">&times;</span>
+      <h2 style="margin-top: 2rem; color: var(--primary);">Get in Touch</h2>
+      <div class="contact-detail"><i class="fas fa-envelope fa-lg" style="color: var(--primary);"></i> yoeunyouvannroth@gmail.com</div>
+      <div class="contact-detail"><i class="fas fa-phone-alt fa-lg" style="color: var(--primary);"></i> 081 83 23 94 / 061 962 562</div>
+      <div class="contact-detail"><i class="fab fa-telegram fa-lg" style="color: var(--primary);"></i> @YoeunYouvannroth</div>
+      <div class="contact-detail"><i class="fas fa-map-marker-alt fa-lg" style="color: var(--primary);"></i> Toul Sangkae, Phnom Penh, Cambodia</div>
+      <div style="border-top:1px solid #ddd; margin-top:2rem; padding-top:1rem;">
+        <a href="https://github.com/Youvannroth" target="_blank" style="margin-right:1rem; color: var(--primary);"><i class="fab fa-github fa-2x"></i></a>
+        <a href="https://www.linkedin.com/in/yoeyun-yoivannroth-563135402/" target="_blank" style="margin-right:1rem; color: var(--primary);"><i class="fab fa-linkedin fa-2x"></i></a>
+        <a href="https://t.me/YoeunYouvannroth" target="_blank" style="color: var(--primary);"><i class="fab fa-telegram fa-2x"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Certificate Modal -->
+  <div id="certModal" class="modal-cert">
+    <span class="close-cert-modal" onclick="closeCertModal()">&times;</span>
+    <div class="modal-cert-content">
+      <img id="certModalImg" src="" alt="Certificate">
+    </div>
+  </div>
+
+  <script>
+    // Typing animation
+    const words = ['Web Development', 'Mobile Development', 'IT Support', 'Networking'];
+    let i = 0, j = 0, isDeleting = false;
+    const typewriterEl = document.getElementById('typewriter');
+    function typeEffect() {
+      const current = words[i];
+      if (isDeleting) {
+        typewriterEl.textContent = current.substring(0, j-1);
+        j--;
+      } else {
+        typewriterEl.textContent = current.substring(0, j+1);
+        j++;
+      }
+      if (!isDeleting && j === current.length) {
+        isDeleting = true;
+        setTimeout(typeEffect, 1500);
+        return;
+      }
+      if (isDeleting && j === 0) {
+        isDeleting = false;
+        i = (i+1) % words.length;
+      }
+      setTimeout(typeEffect, isDeleting ? 60 : 120);
+    }
+    typeEffect();
+
+    // Marquee tech list
+    const techList = [
+      { name: "Flutter", icon: "fab fa-flutter", color: "#0c4f9e" },
+      { name: "Dart", icon: "fab fa-dart", color: "#00B4AB" },
+      { name: "Laravel", icon: "fab fa-laravel", color: "#f9322c" },
+      { name: "PHP", icon: "fab fa-php", color: "#777bb4" },
+      { name: "React", icon: "fab fa-react", color: "#61dafb" },
+      { name: "JavaScript", icon: "fab fa-js", color: "#f7df1e" },
+      { name: "MySQL", icon: "fas fa-database", color: "#00758f" },
+      { name: "REST API", icon: "fas fa-code-branch", color: "#385144" },
+      { name: "HTML5/CSS3", icon: "fab fa-html5", color: "#e34f26" },
+      { name: "Git/GitHub", icon: "fab fa-git-alt", color: "#f05033" },
+      { name: "CCNA", icon: "fas fa-network-wired", color: "#1e5b8a" },
+      { name: "AWS", icon: "fab fa-aws", color: "#ff9900" },
+      { name: "Fortinet", icon: "fas fa-shield-alt", color: "#d1452b" },
+      { name: "IT Support", icon: "fas fa-headset", color: "#2c6b3f" },
+      { name: "Linux/Windows", icon: "fab fa-linux", color: "#f0c674" }
+    ];
+    
+    const marquee = document.getElementById('marqueeContent');
+    const cloneMarquee = document.getElementById('marqueeClone');
+    function buildMarquee() {
+      let html = '';
+      techList.forEach(tech => {
+        html += `<span><i class="${tech.icon}" style="color: ${tech.color}; margin-right: 8px;"></i> ${tech.name}</span>`;
+      });
+      marquee.innerHTML = html;
+      cloneMarquee.innerHTML = html;
+    }
+    buildMarquee();
+
+    // Certificates data - use PNG for display, PDF for download
+    const certificates = [
+      { name: "CCNA: Enterprise Networking", issuer: "Cisco Networking Academy", date: "July 2025", img: "A1.jpg", pdf: "A1.pdf", badge: "Routing & Switching" },
+      { name: "AWS Cloud Architecting", issuer: "AWS Academy", date: "April 28, 2025", img: "A2.jpg", pdf: "A2.pdf", badge: "EC2/S3/VPC" },
+      { name: "AWS Data Engineering", issuer: "AWS Academy", date: "April 29, 2025", img: "A3.jpg", pdf: "A3.pdf", badge: "ETL Pipelines" },
+      { name: "AWS ML Foundations", issuer: "AWS Academy", date: "April 30, 2025", img: "A4.jpg", pdf: "A4.pdf", badge: "Machine Learning" },
+      { name: "CCNA Course Completion", issuer: "Cisco", date: "July 15, 2025", img: "A5.jpg", pdf: "A5.pdf", badge: "Advanced Routing" },
+      { name: "FCF - Getting Started in Cybersecurity", issuer: "Fortinet", date: "2025", img: "A6.jpg", pdf: "A6.pdf", badge: "Entry Level" },
+      { name: "FCF - Technical Introduction", issuer: "Fortinet", date: "2025", img: "A7.jpg", pdf: "A7.pdf", badge: "Security Basics" },
+      { name: "FCF - Threat Landscape", issuer: "Fortinet", date: "2025", img: "A8.jpg", pdf: "A8.pdf", badge: "Threat Analysis" },
+      { name: "Fortinet Certified Associate (FCA)", issuer: "Fortinet", date: "June 17, 2025", img: "A9.jpg", pdf: "A9.pdf", badge: "Security Ops" },
+      { name: "Fortinet Certified Fundamentals (FCF)", issuer: "Fortinet", date: "June 15, 2025", img: "A10.jpg", pdf: "A10.pdf", badge: "Cybersecurity" },
+      { name: "HCIA-WLAN V3.0", issuer: "Huawei", date: "Feb 18, 2025", img: "A11.png", pdf: "A11.png", badge: "Wireless Networks" },
+      { name: "AWS Cloud Foundations", issuer: "AWS Academy", date: "Feb 17, 2025", img: "A12.jpg", pdf: "A12.pdf", badge: "Cloud Concepts" },
+      { name: "HCIA-Data Center V1.5", issuer: "Huawei", date: "Feb 17, 2025", img: "A13.png", pdf: "A13.png", badge: "Data Center" },
+      { name: "HCIA-Storage V5.0", issuer: "Huawei", date: "Feb 18, 2025", img: "A14.png", pdf: "A14.png", badge: "Storage Networks" }
+    ];
+
+    const certsGrid = document.getElementById('certsGrid');
+    certificates.forEach(cert => {
+      const card = document.createElement('div');
+      card.className = 'cert-card';
+      card.innerHTML = `
+        <img src="${cert.img}" class="cert-thumb" alt="${cert.name}" onclick="openCertModal(this.src)" onerror="this.src='https://placehold.co/300x180/eaf4e6/385144?text=${encodeURIComponent(cert.name)}'">
+        <h4>${cert.name}</h4>
+        <p>${cert.issuer} | ${cert.date}</p>
+        <span class="cert-badge">${cert.badge}</span>
+        <div class="cert-links">
+          <a href="${cert.pdf}" download class="cert-link"><i class="fas fa-download"></i> PDF</a>
+          <a href="#" class="cert-link" onclick="openCertModal('${cert.img}'); return false;"><i class="fas fa-eye"></i> View</a>
+        </div>
+      `;
+      certsGrid.appendChild(card);
+    });
+
+    // Projects data
+    const projects = [
+      {
+        title: "GlowUp Skincare App",
+        desc: "Mobile app with Flutter frontend and Laravel backend API. Integrated REST API for authentication, product catalog, cart, and order history.",
+        video: "https://www.youtube.com/embed/lk2yrlnlk-w",
+        link: "https://github.com/Youvannroth/glowup_app",
+        tech: ["Flutter", "Dart", "Laravel", "REST API"],
+        isVideo: true
+      },
+      {
+        title: "Vehicle Management System",
+        desc: "Full-stack web app with Laravel backend and React JS frontend. MySQL, ERD design, UML flow charts, REST API.",
+        video: "https://www.youtube.com/embed/G43kXF_PkFQ",
+        link: "https://github.com/Youvannroth/vehiclemanagement",
+        tech: ["Laravel", "React", "MySQL", "REST API"],
+        isVideo: true
+      },
+      {
+        title: "Vehicle Rental Management",
+        desc: "Interface for managing daily vehicle rentals, rates, and availability. Real-time cost calculation.",
+        video: "https://www.youtube.com/embed/FIFj2J6bxDA",
+        link: "https://youtu.be/FIFj2J6bxDA",
+        tech: ["PHP", "JavaScript", "HTML/CSS"],
+        isVideo: true
+      },
+      {
+        title: "Macro Supermarket Cambodia",
+        desc: "Wholesale store showcase: fresh produce, packaged goods, competitive pricing. Fully responsive gallery layout.",
+        video: "https://www.youtube.com/embed/qkgRJyPV3XE",
+        link: "https://youtu.be/qkgRJyPV3XE",
+        tech: ["HTML", "CSS", "JavaScript"],
+        isVideo: true
+      },
+      {
+        title: "Valentine Interactive Collection",
+        desc: "Four playful Valentine's web pages: letters, scratch cards, and invites. Built with HTML/CSS/JS.",
+        valentineLinks: [
+          { name: "Valentine Crush", url: "https://youvannroth.github.io/ValentineCrush/" },
+          { name: "Loey Invite", url: "https://youvannroth.github.io/loeyvalentineinvitation/" },
+          { name: "Celebrate Friend", url: "https://youvannroth.github.io/celebratevalentinewithfriend/" },
+          { name: "Letter for Friends", url: "https://youvannroth.github.io/valentinelatterforfriends/" }
+        ],
+        tech: ["HTML", "CSS", "JavaScript"],
+        isValentine: true
+      }
+    ];
+
+    const projectsGrid = document.getElementById('projectsGrid');
+    projects.forEach(proj => {
+      const card = document.createElement('div');
+      card.className = 'project-card';
+      if (proj.isValentine) {
+        card.innerHTML = `
+          <div style="background:#e6efe2; height:200px; display:flex; align-items:center; justify-content:center;"><span style="font-size:3rem;">💌</span></div>
+          <div class="project-info">
+            <h3>${proj.title}</h3>
+            <p style="font-size:0.85rem; margin:0.5rem 0;">${proj.desc}</p>
+            <div class="project-tech">${proj.tech.map(t => `<span>${t}</span>`).join('')}</div>
+            <div class="valentine-links">${proj.valentineLinks.map(ln => `<a href="${ln.url}" target="_blank">${ln.name}</a>`).join('')}</div>
+          </div>
+        `;
+      } else {
+        card.innerHTML = `
+          <div class="video-wrapper">
+            <iframe src="${proj.video}" title="${proj.title}" frameborder="0" allowfullscreen></iframe>
+          </div>
+          <div class="project-info">
+            <h3>${proj.title}</h3>
+            <p style="font-size:0.85rem; margin:0.5rem 0;">${proj.desc}</p>
+            <div class="project-tech">${proj.tech.map(t => `<span>${t}</span>`).join('')}</div>
+            <a href="${proj.link}" target="_blank" style="display:inline-block; margin-top:0.8rem; background:#385144; color:white; padding:0.4rem 1rem; border-radius:40px; text-decoration:none; font-size:0.8rem;">${proj.link.includes('github') ? 'GitHub →' : 'Watch Demo →'}</a>
+          </div>
+        `;
+      }
+      projectsGrid.appendChild(card);
+    });
+
+    // Certificate modal functions
+    function openCertModal(src) {
+      const modal = document.getElementById('certModal');
+      const modalImg = document.getElementById('certModalImg');
+      modal.style.display = 'flex';
+      modalImg.src = src;
+    }
+    function closeCertModal() {
+      document.getElementById('certModal').style.display = 'none';
+    }
+    window.openCertModal = openCertModal;
+    window.closeCertModal = closeCertModal;
+
+    // Mobile menu toggle
+    const toggleBtn = document.getElementById('menuToggle');
+    const navLinksDiv = document.getElementById('navLinks');
+    toggleBtn.addEventListener('click', () => navLinksDiv.classList.toggle('show'));
+    document.querySelectorAll('.nav-links a, .nav-links button').forEach(el => {
+      el.addEventListener('click', () => navLinksDiv.classList.remove('show'));
+    });
+
+    // Contact modal
+    const modal = document.getElementById('contactModal');
+    const openBtn = document.getElementById('openContactBtn');
+    const closeModal = document.getElementById('closeModal');
+    openBtn.addEventListener('click', () => modal.style.display = 'flex');
+    closeModal.addEventListener('click', () => modal.style.display = 'none');
+    window.addEventListener('click', (e) => { if (e.target === modal) modal.style.display = 'none'; });
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const href = this.getAttribute('href');
+        if (href === "#" || !href) return;
+        const target = document.querySelector(href);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
